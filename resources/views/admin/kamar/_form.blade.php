@@ -45,4 +45,18 @@
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror
     </div>
+
+    <div class="mb-3">
+        <label for="foto" class="form-label fw-semibold" style="color: #801b44;">Foto Kamar</label>
+        <input type="file" name="foto" id="foto" class="form-control" accept="image/*" style="border-color: #e5c67a;">
+        @error('foto')
+            <div class="text-danger small mt-1">{{ $message }}</div>
+        @enderror
+
+        @if (!empty($kamar->foto) && file_exists(public_path('assetsAdmin/img/' . $kamar->foto)))
+            <div class="mt-2">
+                <img src="{{ asset('assetsAdmin/img/' . $kamar->foto) }}" alt="Foto Kamar" style="max-height: 120px; border-radius: 8px;">
+            </div>
+        @endif
+    </div>
 </div>

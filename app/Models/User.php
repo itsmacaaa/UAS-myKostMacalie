@@ -17,9 +17,11 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
-        'no_telepon',
-        'alamat',
         'status',
+        'no_telepon',
+        'tanggal_lahir',
+        'alamat',
+        'pekerjaan_instansi',
     ];
 
     protected $hidden = [
@@ -31,6 +33,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'tanggal_lahir' => 'date',
             'password' => 'hashed',
         ];
     }
@@ -38,5 +41,10 @@ class User extends Authenticatable
     public function pemesanan()
     {
         return $this->hasMany(Pemesanan::class, 'user_id');
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }

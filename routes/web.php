@@ -1,8 +1,10 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\controllerUmum\HomeController;
-use App\Http\Controllers\controllerUmum\AuthController;
 use App\Http\Controllers\controllerUmum\ContactController;
 
 use App\Http\Controllers\controllerUser\KamarControllerUser;
@@ -25,13 +27,23 @@ use App\Http\Controllers\controllerAdmin\ProfilControllerAdmin;
 
 // ===== POV USER & ADMIN ===== //
 Route::get('/', [HomeController::class, 'beranda'])->name('user.home');
-Route::get('/login', [AuthController::class, 'login'])->name('user.auth.login');
-Route::post('/login', [AuthController::class, 'prosesLogin'])->name('user.auth.prosesLogin');
-Route::get('/register', [AuthController::class, 'register'])->name('user.auth.register');
-Route::post('/register', [AuthController::class, 'prosesRegister'])->name('user.auth.prosesRegister');
-Route::post('/logout', [AuthController::class, 'logout'])->name('user.auth.logout');
 Route::get('/contact', [ContactController::class, 'index'])->name('user.contact');
 Route::post('/contact', [ContactController::class, 'kirimPesan'])->name('user.contact.send');
+
+// ===== PENGARAH SETELAH LOGIN / REGISTER ===== //
+Route::get('/dashboard', function () {
+    if (Auth::user()->isAdmin()) {
+        return redirect()->route('admin.dashboard');
+    }
+
+    return redirect()->route('user.home');
+})->middleware('auth')->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
 // ===== POV USER ===== //
 Route::get('/kamar', [KamarControllerUser::class, 'index'])->name('user.kamar.index');
@@ -46,9 +58,11 @@ Route::get('/pembayaran/create', [PembayaranControllerUser::class, 'create'])->n
 Route::post('/pembayaran', [PembayaranControllerUser::class, 'store'])->name('user.pembayaran.store');
 Route::get('/riwayat-pembayaran', [PembayaranControllerUser::class, 'riwayat'])->name('user.pembayaran.riwayat');
 Route::get('/pembayaran/{id}', [PembayaranControllerUser::class, 'show'])->name('user.pembayaran.detail');
+Route::delete('/pembayaran/{id}', [PembayaranControllerUser::class, 'destroy'])->name('user.pembayaran.destroy');
 
 Route::get('/pemesanan', [PemesananControllerUser::class, 'index'])->name('user.pemesanan.index');
 Route::get('/pemesanan/{id}', [PemesananControllerUser::class, 'show'])->name('user.pemesanan.detail');
+Route::delete('/pemesanan/{id}', [PemesananControllerUser::class, 'destroy'])->name('user.pemesanan.destroy');
 
 Route::get('/check-in', [CheckInControllerUser::class, 'index'])->name('user.checkin.index');
 Route::get('/check-in/{id}', [CheckInControllerUser::class, 'show'])->name('user.checkin.detail');
@@ -63,7 +77,7 @@ Route::get('/profil/edit', [ProfilControllerUser::class, 'edit'])->name('user.pr
 Route::put('/profil', [ProfilControllerUser::class, 'update'])->name('user.profile.update');
 
 // ===== POV ADMIN ===== //
-Route::prefix('admin')->name('admin.')->group(function () {
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'role:admin'])->group(function () {
     Route::get('/dashboard', [DashboardControllerAdmin::class, 'index'])->name('dashboard');
 
     Route::resource('kamar', KamarControllerAdmin::class);
@@ -97,3 +111,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::get('/profil/edit', [ProfilControllerAdmin::class, 'edit'])->name('profil.edit');
     Route::put('/profil', [ProfilControllerAdmin::class, 'update'])->name('profil.update');
 });
+
+require __DIR__.'/auth.php';

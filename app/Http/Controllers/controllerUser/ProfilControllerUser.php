@@ -11,6 +11,11 @@ class ProfilControllerUser extends Controller
 {
     public function index()
     {
+        if (!Auth::check()) {
+            return redirect()->route('login')
+                ->with('error', 'Silakan login terlebih dahulu.');
+        }
+
         $user = Auth::user();
 
         return view('user.profile.index', compact('user'));

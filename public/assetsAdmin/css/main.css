@@ -3183,5 +3183,85 @@ span.flatpickr-weekday {
     color: var(--brand-lime) !important;
 }
 
+.macalie-kamar-page {
+    background-color: #ffeef5;
+    min-height: 100%;
+    border-radius: 18px;
+}
+
+.macalie-kamar-header {
+    background-color: #fff9c4;
+    border: 1px solid #f3df7a;
+    border-radius: 16px;
+    padding: 1.15rem 1.35rem;
+}
+
+.macalie-kamar-card {
+    background-color: #fff9c4;
+    border: 1px solid #f3df7a;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(152, 21, 97, 0.06);
+    overflow: hidden;
+}
+
+.macalie-kamar-table thead th {
+    background-color: #fff3a1;
+    color: #981561;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #ead265;
+    padding: 0.9rem 1rem;
+    white-space: nowrap;
+}
+
+.macalie-kamar-table tbody td {
+    background-color: #fffdf0;
+    color: #801b44;
+    border-color: #f3df7a;
+    padding: 0.85rem 1rem;
+}
+
+.macalie-kamar-table tbody tr:hover td {
+    background-color: #fff8cf;
+}
+
+.macalie-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 50rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+.macalie-status-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.macalie-status-tersedia {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.macalie-status-tersedia::before {
+    background-color: #22c55e;
+}
+
+.macalie-status-penuh {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+.macalie-status-penuh::before {
+    background-color: #ef4444;
+}
+
 
 

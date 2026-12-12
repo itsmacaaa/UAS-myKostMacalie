@@ -3,49 +3,58 @@
 @section('title', 'Pembayaran - MACALIE')
 
 @section('content')
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <div>
-        <h2 class="fw-bold mb-1" style="color: #801b44;">Pembayaran</h2>
-        <p class="mb-0" style="color: #7c6773;">Pilih metode pembayaran untuk pemesananmu</p>
-    </div>
-    <a href="{{ route('user.pembayaran.riwayat') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Riwayat Pembayaran</a>
-</div>
+		<!-- START RIWAYAT PEMBAYARAN -->
+		<section class="pembayaran_riwayat_area">
+			<div class="container">
+				<div class="row">
+					<div class="col-lg-12 col-sm-12 col-xs-12">
+						<div class="card-macalie p-4">
+							<h3 class="fw-bold mb-3" style="color: #801b44;">Your Payment History</h3>
 
-@if(isset($pemesanan))
-    <div class="card-macalie p-4">
-        <form action="{{ route('user.pembayaran.store') }}" method="POST">
-            @csrf
+							<div class="table-responsive">
+								<table class="table table-bordered bg-white align-middle">
+									<thead>
+										<tr>
+											<th>Kode Transaksi</th>
+											<th>Metode Pembayaran</th>
+											<th>Jumlah Bayar</th>
+											<th>Status</th>
+											<th style="width: 190px;">Aksi</th>
+										</tr>
+									</thead>
+									<tbody>
+										@foreach($pembayaran as $bayar)
+											<tr>
+												<td><strong>{{ $bayar->kode_transaksi }}</strong></td>
+												<td>{{ $bayar->metode_pembayaran }}</td>
+												<td>Rp {{ number_format($bayar->jumlah_bayar, 0, ',', '.') }}</td>
+												<td>
+													@if($bayar->status_pembayaran == 'lunas' || $bayar->status_pembayaran == 'terverifikasi')
+														<span class="badge-macalie">Lunas</span>
+													@else
+														<span class="badge-macalie">Menunggu Verifikasi</span>
+													@endif
+												</td>
+												<td class="text-nowrap">
+													<div class="d-flex gap-2 align-items-center">
+														<a href="{{ route('user.pembayaran.detail', $bayar->id) }}" class="btn btn-macalie btn-sm">View Details</a>
 
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Pilih Pemesanan</label>
-                <select name="pemesanan_id" class="form-select">
-                    @foreach($pemesanan as $item)
-                        <option value="{{ $item->id }}">{{ $item->kode_booking }} - Rp {{ number_format($item->total_harga, 0, ',', '.') }}</option>
-                    @endforeach
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Metode Pembayaran</label>
-                <select name="metode_pembayaran" class="form-select">
-                    <option value="Transfer Bank">Transfer Bank (BRI / BNI / BCA)</option>
-                    <option value="E-Wallet">E-Wallet (DANA / OVO / GoPay)</option>
-                    <option value="QRIS">QRIS</option>
-                </select>
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Jumlah Bayar</label>
-                <input type="number" name="jumlah_bayar" class="form-control" value="{{ old('jumlah_bayar') }}">
-            </div>
-
-            <div class="mb-3">
-                <label class="form-label fw-semibold">Catatan</label>
-                <input type="text" name="catatan" class="form-control" value="{{ old('catatan') }}">
-            </div>
-
-            <button type="submit" class="btn btn-macalie">Kirim Pembayaran &rarr;</button>
-        </form>
-    </div>
-@endif
+														<form action="{{ route('user.pembayaran.destroy', $bayar->id) }}" method="POST" class="m-0" onsubmit="return confirm('Yakin hapus data pembayaran ini?')">
+															@csrf
+															@method('DELETE')
+															<button type="submit" class="btn btn-danger btn-sm rounded-pill px-3">Delete</button>
+														</form>
+													</div>
+												</td>
+											</tr>
+										@endforeach
+									</tbody>
+								</table>
+							</div>
+						</div>
+					</div><!--- END COL -->
+				</div><!--- END ROW -->
+			</div><!--- END CONTAINER -->
+		</section>
+		<!-- END RIWAYAT PEMBAYARAN -->
 @endsection

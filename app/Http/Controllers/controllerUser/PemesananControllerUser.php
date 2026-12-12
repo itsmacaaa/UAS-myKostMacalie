@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\controllerUser;
 
 use App\Http\Controllers\Controller;
+use App\Models\Kamar;
 use App\Models\Pemesanan;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,5 +26,23 @@ class PemesananControllerUser extends Controller
             ->findOrFail($id);
 
         return view('user.pemesanan.show', compact('pemesanan'));
+    }
+
+    public function destroy($id)
+    {
+        $pemesanan = Pemesanan::where('user_id', Auth::id())->findOrFail($id);
+        $kamar = Kamar::find($pemesanan->kamar_id);
+
+        $pemesanan->delete();
+
+        if ($kamar) {
+            $kamar->update([
+                'status' => 'tersedia',
+                'stok'   => 1,
+            ]);
+        }
+
+        return redirect()->route('user.pemesanan.index')
+            ->with('success', 'Pesanan berhasil dibatalkan.');
     }
 }

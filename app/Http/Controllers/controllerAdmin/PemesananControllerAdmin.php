@@ -8,11 +8,27 @@ use Illuminate\Http\Request;
 
 class PemesananControllerAdmin extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $pemesanan = Pemesanan::with(['user', 'kamar'])->orderBy('id', 'asc')->get();
+        $search = trim((string) $request->input('search'));
 
-        return view('admin.pemesanan.index', compact('pemesanan'));
+        $pemesanan = Pemesanan::with(['user', 'kamar'])
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('kode_booking', 'like', "%{$search}%")
+                        ->orWhere('status', 'like', "%{$search}%")
+                        ->orWhereHas('user', function ($userQuery) use ($search) {
+                            $userQuery->where('name', 'like', "%{$search}%");
+                        })
+                        ->orWhereHas('kamar', function ($kamarQuery) use ($search) {
+                            $kamarQuery->where('nama_kamar', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return view('admin.pemesanan.index', compact('pemesanan', 'search'));
     }
 
     public function show($id)

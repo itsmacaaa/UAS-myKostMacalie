@@ -11,35 +11,20 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ['email' => 'admin@kostmacalie.test'],
+            ['email' => 'admin@macalie.test'],
             [
                 'name' => 'Admin Kost MACALIE',
                 'password' => Hash::make('password123'),
                 'role' => 'admin',
-                'no_telepon' => '081234567890',
-                'alamat' => 'Jl. Veteran No. 12, Purwakarta',
             ]
         );
 
         User::updateOrCreate(
-            ['email' => 'penyewa1@kostmacalie.test'],
+            ['email' => 'penghuni@macalie.test'],
             [
-                'name' => 'Nadia Putri',
+                'name' => 'Penghuni MACALIE',
                 'password' => Hash::make('password123'),
                 'role' => 'user',
-                'no_telepon' => '085678901234',
-                'alamat' => 'Jl. Sudirman No. 45, Karawang',
-            ]
-        );
-
-        User::updateOrCreate(
-            ['email' => 'penyewa2@kostmacalie.test'],
-            [
-                'name' => 'Rizky Pratama',
-                'password' => Hash::make('password123'),
-                'role' => 'user',
-                'no_telepon' => '087811223344',
-                'alamat' => 'Jl. Raya Cikampek No. 8, Cikampek',
             ]
         );
     }

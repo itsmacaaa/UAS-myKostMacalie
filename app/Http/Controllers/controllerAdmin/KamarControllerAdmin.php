@@ -9,11 +9,24 @@ use Illuminate\Http\Request;
 
 class KamarControllerAdmin extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $kamar = Kamar::with('kategori')->orderBy('id', 'asc')->get();
+        $search = trim((string) $request->input('search'));
 
-        return view('admin.kamar.index', compact('kamar'));
+        $kamar = Kamar::with('kategori')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_kamar', 'like', "%{$search}%")
+                        ->orWhere('status', 'like', "%{$search}%")
+                        ->orWhereHas('kategori', function ($kategoriQuery) use ($search) {
+                            $kategoriQuery->where('nama_kategori', 'like', "%{$search}%");
+                        });
+                });
+            })
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return view('admin.kamar.index', compact('kamar', 'search'));
     }
 
     public function create()
@@ -28,30 +41,42 @@ class KamarControllerAdmin extends Controller
     {
         $data = $this->validasi($request);
 
+        if ($request->hasFile('foto')) {
+            $file = $request->file('foto');
+            $namaFile = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('assetsAdmin/img'), $namaFile);
+            $data['foto'] = $namaFile;
+        }
+
         Kamar::create($data);
 
         return redirect()->route('admin.kamar.index')
             ->with('success', 'Data kamar berhasil ditambahkan.');
     }
 
-        private function validasi(Request $request): array
+    private function validasi(Request $request): array
     {
         return $request->validate([
             'kategori_kamar_id' => 'required|exists:kategori_kamar,id',
             'nama_kamar'        => 'required|string|max:150',
             'harga_bulanan'     => 'required|integer|min:0',
             'stok'              => 'required|integer|min:0',
+            'foto'              => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
         ], [
             'required' => ':attribute wajib diisi.',
             'string'   => ':attribute harus berupa teks.',
             'integer'  => ':attribute harus berupa angka bulat.',
             'min'      => ':attribute kurang dari batas yang diizinkan.',
             'exists'   => 'Kategori yang dipilih tidak valid.',
+            'image'    => ':attribute harus berupa file gambar.',
+            'mimes'    => ':attribute harus berformat jpg, jpeg, atau png.',
+            'max'      => 'Ukuran :attribute maksimal 2 MB.',
         ], [
             'kategori_kamar_id' => 'Kategori',
             'nama_kamar'        => 'Nama kamar',
             'harga_bulanan'     => 'Harga / bulan',
             'stok'              => 'Stok',
+            'foto'              => 'Foto kamar',
         ]);
     }
 
@@ -61,6 +86,7 @@ class KamarControllerAdmin extends Controller
 
         return view('admin.kamar.show', compact('kamar'));
     }
+
     public function edit(Kamar $kamar)
     {
         $kategori = KategoriKamar::orderBy('nama_kategori')->get();
@@ -72,6 +98,20 @@ class KamarControllerAdmin extends Controller
     {
         $data = $this->validasi($request);
 
+        if ($request->hasFile('foto')) {
+            $pathLama = public_path('assetsAdmin/img/' . $kamar->foto);
+            if ($kamar->foto && file_exists($pathLama)) {
+                @unlink($pathLama);
+            }
+
+            $file = $request->file('foto');
+            $namaFile = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('assetsAdmin/img'), $namaFile);
+            $data['foto'] = $namaFile;
+        } else {
+            unset($data['foto']);
+        }
+
         $kamar->update($data);
 
         return redirect()->route('admin.kamar.index')
@@ -80,6 +120,11 @@ class KamarControllerAdmin extends Controller
 
     public function destroy(Kamar $kamar)
     {
+        $pathLama = public_path('assetsAdmin/img/' . $kamar->foto);
+        if ($kamar->foto && file_exists($pathLama)) {
+            @unlink($pathLama);
+        }
+
         $kamar->delete();
 
         return redirect()->route('admin.kamar.index')

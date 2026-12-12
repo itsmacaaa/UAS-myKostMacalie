@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="card-macalie p-4">
-    <h3 class="fw-bold mb-3" style="color: #801b44;">Detail Reservasi</h3>
+    <h3 class="fw-bold mb-3" style="color: #801b44;">Your Reservation Details</h3>
 
     <table class="table table-bordered bg-white">
         <tr>
@@ -37,7 +37,7 @@
         </tr>
     </table>
 
-    <a href="{{ route('user.pembayaran.create') }}" class="btn btn-macalie">Bayar Sekarang &rarr;</a>
-    <a href="{{ route('user.pemesanan.index') }}" class="btn btn-outline-secondary rounded-pill px-3">Riwayat Pemesanan</a>
+    <a href="{{ route('user.pembayaran.create', ['pemesanan_id' => $reservasi->id]) }}" class="btn btn-macalie">Pay Now &rarr;</a>
+    <a href="{{ route('user.pemesanan.index') }}" class="btn btn-outline-secondary rounded-pill px-3">Booking History</a>
 </div>
 @endsection

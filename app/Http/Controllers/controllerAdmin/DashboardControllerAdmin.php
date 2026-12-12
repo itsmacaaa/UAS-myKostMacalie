@@ -8,33 +8,36 @@ use App\Models\KategoriKamar;
 use App\Models\Pembayaran;
 use App\Models\Pemesanan;
 use App\Models\User;
+use Illuminate\Http\Request;
 
 class DashboardControllerAdmin extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
         $totalKategori = KategoriKamar::count();
         $totalKamar = Kamar::count();
-        $totalPengguna = User::count();
+        $kamarTersedia = Kamar::where('stok', '>', 0)->count();
+        $pemesananMasuk = Pemesanan::count();
         $totalPemesanan = Pemesanan::count();
-        $totalTransaksi = Pembayaran::count();
-        $totalCheckIn = Pemesanan::where('status', 'check_in')->count();
-        $totalCheckOut = Pemesanan::where('status', 'selesai')->count();
+        $totalPembayaran = Pembayaran::count();
+        $totalTransaksi = Pembayaran::sum('jumlah_bayar');
+        $totalPengguna = User::count();
 
-        $pemesananTerbaru = Pemesanan::with(['user', 'kamar'])
-            ->orderBy('id', 'desc')
-            ->take(5)
-            ->get();
+        $search = trim((string) $request->input('search'));
 
-        return view('admin.dashboard.index', compact(
+        $pemesananTerbaru = Pemesanan::orderBy('id', 'desc')->get();
+
+        return view('admin.dashboard', compact(
             'totalKategori',
             'totalKamar',
-            'totalPengguna',
+            'kamarTersedia',
+            'pemesananMasuk',
             'totalPemesanan',
+            'totalPembayaran',
             'totalTransaksi',
-            'totalCheckIn',
-            'totalCheckOut',
-            'pemesananTerbaru'
+            'totalPengguna',
+            'pemesananTerbaru',
+            'search'
         ));
     }
 }

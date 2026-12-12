@@ -8,11 +8,22 @@ use Illuminate\Http\Request;
 
 class PenggunaControllerAdmin extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $pengguna = User::orderBy('id', 'asc')->get();
+        $search = trim((string) $request->input('search'));
 
-        return view('admin.pengguna.index', compact('pengguna'));
+        $pengguna = User::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('status', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return view('admin.pengguna.index', compact('pengguna', 'search'));
     }
 
     public function create()
@@ -23,10 +34,10 @@ class PenggunaControllerAdmin extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email',
-            'password' => 'required|string|min:6',
-            'status' => 'required|in:aktif,nonaktif',
+            'name' => 'required',
+            'email' => 'required',
+            'password' => 'required',
+            'status' => 'required',
         ]);
 
         User::create($validated);
@@ -48,10 +59,14 @@ class PenggunaControllerAdmin extends Controller
     public function update(Request $request, User $pengguna)
     {
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => 'required|email|max:255|unique:users,email,' . $pengguna->id,
-            'password' => 'nullable|string|min:6',
-            'status' => 'required|in:aktif,nonaktif',
+            'name' => 'required',
+            'email' => 'required',
+            'password' => 'nullable',
+            'no_hp' => 'nullable',
+            'tanggal_lahir' => 'nullable',
+            'alamat' => 'nullable',
+            'instansi' => 'nullable',
+            'status' => 'required',
         ]);
 
         if (empty($validated['password'])) {

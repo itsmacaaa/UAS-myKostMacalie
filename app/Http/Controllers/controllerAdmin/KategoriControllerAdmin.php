@@ -8,11 +8,22 @@ use Illuminate\Http\Request;
 
 class KategoriControllerAdmin extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $kategori = KategoriKamar::withCount('kamar')->orderBy('id', 'asc')->get();
+        $search = trim((string) $request->input('search'));
 
-        return view('admin.kategori.index', compact('kategori'));
+        $kategori = KategoriKamar::withCount('kamar')
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_kategori', 'like', "%{$search}%")
+                        ->orWhere('deskripsi', 'like', "%{$search}%")
+                        ->orWhere('status', 'like', "%{$search}%");
+                });
+            })
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return view('admin.kategori.index', compact('kategori', 'search'));
     }
 
     public function create()
@@ -25,6 +36,7 @@ class KategoriControllerAdmin extends Controller
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
+            'status' => 'required|in:aktif,nonaktif'
         ]);
 
         KategoriKamar::create($validated);
@@ -50,6 +62,7 @@ class KategoriControllerAdmin extends Controller
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:255',
             'deskripsi' => 'nullable|string',
+            'status' => 'required|in:aktif,nonaktif'
         ]);
 
         $kategori->update($validated);

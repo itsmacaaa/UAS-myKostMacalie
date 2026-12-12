@@ -8,11 +8,28 @@ use Illuminate\Http\Request;
 
 class TransaksiControllerAdmin extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $transaksi = Pembayaran::with(['pemesanan.user', 'pemesanan.kamar'])->orderBy('id', 'asc')->get();
+        $search = trim((string) $request->input('search'));
 
-        return view('admin.transaksi.index', compact('transaksi'));
+        $transaksi = Pembayaran::with(['pemesanan.user', 'pemesanan.kamar'])
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('kode_transaksi', 'like', "%{$search}%")
+                        ->orWhere('metode_pembayaran', 'like', "%{$search}%")
+                        ->orWhere('status_pembayaran', 'like', "%{$search}%")
+                        ->orWhereHas('pemesanan', function ($pemesananQuery) use ($search) {
+                            $pemesananQuery->where('kode_booking', 'like', "%{$search}%")
+                                ->orWhereHas('user', function ($userQuery) use ($search) {
+                                    $userQuery->where('name', 'like', "%{$search}%");
+                                });
+                        });
+                });
+            })
+            ->orderBy('id', 'asc')
+            ->get();
+
+        return view('admin.transaksi.index', compact('transaksi', 'search'));
     }
 
     public function show($id)

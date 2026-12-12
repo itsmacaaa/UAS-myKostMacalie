@@ -9,27 +9,19 @@ class KategoriKamarSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1) Data manual: kategori kamar utama Kost MACALIE
+        // 1) Data manual: kategori warna kamar utama Kost MACALIE
         $daftarKategori = [
             [
-                'nama_kategori' => 'Standard',
-                'deskripsi' => 'Kamar nyaman dengan fasilitas dasar untuk kebutuhan harian.',
+                'nama_kategori' => 'Soft & Pastel',
+                'deskripsi'     => 'Kamar bernuansa pastel yang lembut, cerah, dan menenangkan untuk istirahat nyaman.',
             ],
             [
-                'nama_kategori' => 'Deluxe',
-                'deskripsi' => 'Kamar lebih luas dengan fasilitas tambahan seperti AC dan kamar mandi dalam.',
+                'nama_kategori' => 'Warm & Earth Tone',
+                'deskripsi'     => 'Kamar bernuansa hangat dan alami seperti kayu dan tanah dengan kesan homey serta estetik.',
             ],
             [
-                'nama_kategori' => 'Suite',
-                'deskripsi' => 'Kamar tipe tertinggi dengan ruang luas dan fasilitas lengkap.',
-            ],
-            [
-                'nama_kategori' => 'VIP',
-                'deskripsi' => 'Kamar eksklusif dengan kenyamanan ekstra dan privasi terjaga.',
-            ],
-            [
-                'nama_kategori' => 'Ekonomis',
-                'deskripsi' => 'Pilihan kamar fungsional dengan harga bulanan terjangkau.',
+                'nama_kategori' => 'Monochrome & Bold',
+                'deskripsi'     => 'Kamar dengan karakter warna tegas, bersih, dan modern mulai dari monokrom hingga warna gelap elegan.',
             ],
         ];
 
