@@ -13,7 +13,7 @@ class PemesananSeeder extends Seeder
     public function run(): void
     {
         $penyewa = User::where('email', 'penyewa@kostmacalie.test')->first() ?? User::first();
-        $kamars = Kamar::orderBy('id')->get();
+        $kamars = Kamar::latest()->get();
 
         if (! $penyewa || $kamars->isEmpty()) {
             return;

@@ -25,7 +25,7 @@ class CheckInControllerAdmin extends Controller
                         });
                 });
             })
-            ->orderBy('id', 'asc')
+            ->latest()
             ->get();
 
         return view('admin.checkin.index', compact('checkin', 'search'));
@@ -36,18 +36,6 @@ class CheckInControllerAdmin extends Controller
         $checkin = Pemesanan::with(['user', 'kamar'])->findOrFail($id);
 
         return view('admin.checkin.show', compact('checkin'));
-    }
-
-    public function konfirmasi(Request $request, $id)
-    {
-        $checkin = Pemesanan::findOrFail($id);
-        $checkin->update([
-            'status' => 'check_in',
-            'waktu_checkin' => now(),
-        ]);
-
-        return redirect()->back()
-            ->with('success', 'Check-in penghuni berhasil dikonfirmasi.');
     }
 
     public function update(Request $request, $id)

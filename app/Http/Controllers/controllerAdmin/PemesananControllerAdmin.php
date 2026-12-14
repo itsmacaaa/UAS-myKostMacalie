@@ -25,7 +25,7 @@ class PemesananControllerAdmin extends Controller
                         });
                 });
             })
-            ->orderBy('id', 'asc')
+            ->latest()
             ->get();
 
         return view('admin.pemesanan.index', compact('pemesanan', 'search'));

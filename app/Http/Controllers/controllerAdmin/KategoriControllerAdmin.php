@@ -20,7 +20,7 @@ class KategoriControllerAdmin extends Controller
                         ->orWhere('status', 'like', "%{$search}%");
                 });
             })
-            ->orderBy('id', 'asc')
+            ->latest('id')
             ->get();
 
         return view('admin.kategori.index', compact('kategori', 'search'));
@@ -35,7 +35,7 @@ class KategoriControllerAdmin extends Controller
     {
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:255',
-            'deskripsi' => 'nullable|string',
+            'deskripsi' => 'required|string',
             'status' => 'required|in:aktif,nonaktif'
         ]);
 
@@ -61,7 +61,7 @@ class KategoriControllerAdmin extends Controller
     {
         $validated = $request->validate([
             'nama_kategori' => 'required|string|max:255',
-            'deskripsi' => 'nullable|string',
+            'deskripsi' => 'required|string',
             'status' => 'required|in:aktif,nonaktif'
         ]);
 

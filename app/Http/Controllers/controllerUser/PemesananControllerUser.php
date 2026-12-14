@@ -13,7 +13,7 @@ class PemesananControllerUser extends Controller
     {
         $pemesanan = Pemesanan::with(['user', 'kamar'])
             ->where('user_id', Auth::id())
-            ->orderBy('id', 'asc')
+            ->latest()
             ->get();
 
         return view('user.pemesanan.index', compact('pemesanan'));

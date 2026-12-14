@@ -25,7 +25,7 @@ class DashboardControllerAdmin extends Controller
 
         $search = trim((string) $request->input('search'));
 
-        $pemesananTerbaru = Pemesanan::orderBy('id', 'desc')->get();
+        $pemesananTerbaru = Pemesanan::latest()->get();
 
         return view('admin.dashboard', compact(
             'totalKategori',

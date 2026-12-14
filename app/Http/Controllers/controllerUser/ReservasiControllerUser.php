@@ -14,8 +14,7 @@ class ReservasiControllerUser extends Controller
     {
         if (!Auth::check()) {
             return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu sebelum melakukan reservasi.');
-        }
+        ;}
 
         $kamar = Kamar::all();
         $selectedKamarId = $request->query('kamar_id');
@@ -25,27 +24,21 @@ class ReservasiControllerUser extends Controller
 
     public function store(Request $request)
     {
-        if (!Auth::check()) {
-            return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu sebelum melakukan reservasi.');
-        }
-
         $request->validate([
             'kamar_id'           => 'required',
             'tanggal_mulai'      => 'required',
             'durasi_bulan'       => 'required',
-            'no_telepon'         => 'nullable|string|max:30',
-            'tanggal_lahir'      => 'nullable|date',
-            'pekerjaan_instansi' => 'nullable|string|max:255',
-            'alamat'             => 'nullable|string',
+            'no_telepon'         => 'required',
+            'tanggal_lahir'      => 'required',
+            'pekerjaan_instansi' => 'required',
+            'alamat'             => 'required',
         ]);
 
         $kamar = Kamar::findOrFail($request->kamar_id);
 
         if ($kamar->stok <= 0) {
             return redirect()->back()
-                ->with('error', 'Maaf, kamar ini sudah dipesan dan stoknya sudah habis.');
-        }
+        ;}
 
         $totalHarga = $kamar->harga_bulanan * $request->durasi_bulan;
 
@@ -59,14 +52,6 @@ class ReservasiControllerUser extends Controller
             'total_harga'      => $totalHarga,
             'status'           => 'menunggu_pembayaran',
             'catatan'          => $request->catatan,
-        ]);
-
-        $user = Auth::user();
-        $user->update([
-            'no_telepon'         => $request->no_telepon ?? $user->no_telepon,
-            'tanggal_lahir'      => $request->tanggal_lahir ?? $user->tanggal_lahir,
-            'pekerjaan_instansi' => $request->pekerjaan_instansi ?? $user->pekerjaan_instansi,
-            'alamat'             => $request->alamat ?? $user->alamat,
         ]);
 
         $kamar->update([

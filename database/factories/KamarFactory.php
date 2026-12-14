@@ -10,10 +10,10 @@ class KamarFactory extends Factory
     public function definition(): array
     {
         $daftarFasilitas = [
-            'Kasur Single, Lemari Pakaian, Meja Belajar, Wi-Fi',
-            'Kasur Queen, AC, Kamar Mandi Dalam, Lemari, Wi-Fi',
-            'Kasur Single, Kipas Angin, Meja Belajar, Wi-Fi, Kamar Mandi Luar',
-            'Kasur Queen, AC, Water Heater, Kamar Mandi Dalam, Meja Kerja, Wi-Fi',
+            'Kasur Queen Cokelat, Meja Belajar, Lemari Kayu, Kursi Santai, Wi-Fi',
+            'Kasur Queen Cokelat Tua, Kursi Santai, Meja Kerja, Lemari, Karpet, Wi-Fi',
+            'Kasur Queen Cream, Armchair, Meja Belajar, Lemari, Rak Pajangan, Wi-Fi',
+            'Kasur Queen Hijau, Meja Belajar, Lemari, Cermin, Karpet, Wi-Fi',
         ];
 
         $stok = fake()->numberBetween(0, 5);

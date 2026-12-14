@@ -20,7 +20,7 @@ class PenggunaControllerAdmin extends Controller
                         ->orWhere('status', 'like', "%{$search}%");
                 });
             })
-            ->orderBy('id', 'asc')
+            ->latest('id')
             ->get();
 
         return view('admin.pengguna.index', compact('pengguna', 'search'));
@@ -61,11 +61,11 @@ class PenggunaControllerAdmin extends Controller
         $validated = $request->validate([
             'name' => 'required',
             'email' => 'required',
-            'password' => 'nullable',
-            'no_hp' => 'nullable',
-            'tanggal_lahir' => 'nullable',
-            'alamat' => 'nullable',
-            'instansi' => 'nullable',
+            'password' => 'required',
+            'no_hp' => 'required',
+            'tanggal_lahir' => 'required',
+            'alamat' => 'required',
+            'instansi' => 'required',
             'status' => 'required',
         ]);
 

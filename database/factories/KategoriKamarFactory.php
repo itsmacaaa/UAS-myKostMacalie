@@ -14,11 +14,9 @@ class KategoriKamarFactory extends Factory
     {
         return [
             'nama_kategori' => fake()->unique()->randomElement([
-                'Eksklusif',
-                'Paviliun',
-                'Single Room',
-                'Double Room',
-                'Studio',
+                'Soft & Pastel',
+                'Monochrome & Bold',
+                'Warm & Earth Tone',
             ]),
             'deskripsi'     => fake()->sentence(10),
         ];

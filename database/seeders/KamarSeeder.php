@@ -24,7 +24,7 @@ class KamarSeeder extends Seeder
                     'harga_bulanan'     => 850000,
                     'stok'              => 3,
                     'status'            => 'Tersedia',
-                    'fasilitas'         => 'Kasur Single, Lemari Pakaian, Meja Belajar, Kipas Angin, Wi-Fi',
+                    'fasilitas'         => 'Kasur Queen Abu, Sofa Sudut, Meja Belajar, Lemari, Karpet, Wi-Fi',
                     'deskripsi'         => 'Kamar dengan karakter warna tegas, bersih, dan modern.',
                     'foto'              => 'abu.jpg',
                 ]
@@ -56,7 +56,7 @@ class KamarSeeder extends Seeder
                     'harga_bulanan'     => 1800000,
                     'stok'              => 0,
                     'status'            => 'Penuh',
-                    'fasilitas'         => 'Kasur King, AC, Water Heater, Kamar Mandi Dalam, Sofa Kecil, Wi-Fi',
+                    'fasilitas'         => 'Kasur Queen Biru, Meja Belajar, Rak Buku, Lemari, Kursi Kerja, Wi-Fi',
                     'deskripsi'         => 'Kamar bernuansa pastel yang lembut, cerah, dan menenangkan.',
                     'foto'              => 'biru.jpg',
                 ]

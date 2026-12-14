@@ -26,7 +26,7 @@ class TransaksiControllerAdmin extends Controller
                         });
                 });
             })
-            ->orderBy('id', 'asc')
+            ->latest()
             ->get();
 
         return view('admin.transaksi.index', compact('transaksi', 'search'));
@@ -37,17 +37,6 @@ class TransaksiControllerAdmin extends Controller
         $transaksi = Pembayaran::with(['pemesanan.user', 'pemesanan.kamar'])->findOrFail($id);
 
         return view('admin.transaksi.show', compact('transaksi'));
-    }
-
-    public function verifikasi(Request $request, $id)
-    {
-        $transaksi = Pembayaran::findOrFail($id);
-        $transaksi->update([
-            'status_pembayaran' => 'lunas',
-        ]);
-
-        return redirect()->back()
-            ->with('success', 'Transaksi berhasil diverifikasi.');
     }
 
     public function updateStatus(Request $request, $id)

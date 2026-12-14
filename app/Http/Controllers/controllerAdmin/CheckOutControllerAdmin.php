@@ -23,7 +23,7 @@ class CheckOutControllerAdmin extends Controller
                         $q->where('nama_kamar', 'like', "%{$search}%");
                     });
             })
-            ->orderBy('id', 'asc')
+            ->latest()
             ->get();
 
         return view('admin.checkout.index', compact('checkout', 'search'));
@@ -34,25 +34,6 @@ class CheckOutControllerAdmin extends Controller
         $checkout = Pemesanan::with(['user', 'kamar'])->findOrFail($id);
 
         return view('admin.checkout.show', compact('checkout'));
-    }
-
-    public function konfirmasi($id)
-    {
-        $checkout = Pemesanan::with('kamar')->findOrFail($id);
-
-        $checkout->update([
-            'status' => 'selesai',
-            'waktu_checkout' => now(),
-        ]);
-
-        if ($checkout->kamar) {
-            $checkout->kamar->update([
-                'status' => 'tersedia',
-                'stok' => ($checkout->kamar->stok ?? 0) + 1,
-            ]);
-        }
-
-        return redirect()->back()->with('success', 'Check-out penghuni berhasil dikonfirmasi.');
     }
 
     public function update(Request $request, $id)

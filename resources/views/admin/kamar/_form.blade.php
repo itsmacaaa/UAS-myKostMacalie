@@ -55,7 +55,7 @@
 
         @if (!empty($kamar->foto) && file_exists(public_path('assetsAdmin/img/' . $kamar->foto)))
             <div class="mt-2">
-                <img src="{{ asset('assetsAdmin/img/' . $kamar->foto) }}" alt="Foto Kamar" style="max-height: 120px; border-radius: 8px;">
+                <img src="{{ asset('assetsAdmin/images/' . $kamar->foto) }}" alt="Foto Kamar" style="max-height: 120px; border-radius: 8px;">
             </div>
         @endif
     </div>

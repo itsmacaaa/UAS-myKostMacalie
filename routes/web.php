@@ -4,9 +4,11 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
+// ===== POV USER & ADMIN ===== //
 use App\Http\Controllers\controllerUmum\HomeController;
 use App\Http\Controllers\controllerUmum\ContactController;
 
+// ===== POV USER ===== //
 use App\Http\Controllers\controllerUser\KamarControllerUser;
 use App\Http\Controllers\controllerUser\ReservasiControllerUser;
 use App\Http\Controllers\controllerUser\PembayaranControllerUser;
@@ -15,6 +17,7 @@ use App\Http\Controllers\controllerUser\CheckInControllerUser;
 use App\Http\Controllers\controllerUser\CheckOutControllerUser;
 use App\Http\Controllers\controllerUser\ProfilControllerUser;
 
+// ===== POV ADMIN ===== //
 use App\Http\Controllers\controllerAdmin\DashboardControllerAdmin;
 use App\Http\Controllers\controllerAdmin\KamarControllerAdmin;
 use App\Http\Controllers\controllerAdmin\KategoriControllerAdmin;
@@ -24,11 +27,6 @@ use App\Http\Controllers\controllerAdmin\TransaksiControllerAdmin;
 use App\Http\Controllers\controllerAdmin\CheckInControllerAdmin;
 use App\Http\Controllers\controllerAdmin\CheckOutControllerAdmin;
 use App\Http\Controllers\controllerAdmin\ProfilControllerAdmin;
-
-// ===== POV USER & ADMIN ===== //
-Route::get('/', [HomeController::class, 'beranda'])->name('user.home');
-Route::get('/contact', [ContactController::class, 'index'])->name('user.contact');
-Route::post('/contact', [ContactController::class, 'kirimPesan'])->name('user.contact.send');
 
 // ===== PENGARAH SETELAH LOGIN / REGISTER ===== //
 Route::get('/dashboard', function () {
@@ -44,6 +42,10 @@ Route::middleware('auth')->group(function () {
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
+
+// ===== POV USER & ADMIN ===== //
+Route::get('/', [HomeController::class, 'beranda'])->name('user.home');
+Route::get('/contact', [ContactController::class, 'index'])->name('user.contact');
 
 // ===== POV USER ===== //
 Route::get('/kamar', [KamarControllerUser::class, 'index'])->name('user.kamar.index');

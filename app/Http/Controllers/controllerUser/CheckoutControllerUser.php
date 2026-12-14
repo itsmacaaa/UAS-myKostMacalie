@@ -5,7 +5,7 @@ namespace App\Http\Controllers\controllerUser;
 use App\Http\Controllers\Controller;
 use App\Models\Pemesanan;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Auth; // mengetahui siapa user/penghuni yg sedang mengunjungi
 
 class CheckOutControllerUser extends Controller
 {
@@ -25,10 +25,6 @@ class CheckOutControllerUser extends Controller
 
     public function show($id)
     {
-        if (!Auth::check()) {
-            return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu.');
-        }
 
         $pemesanan = Pemesanan::where('user_id', Auth::id())
             ->findOrFail($id);
@@ -43,10 +39,6 @@ class CheckOutControllerUser extends Controller
 
     public function ajukan(Request $request, $id)
     {
-        if (!Auth::check()) {
-            return redirect()->route('login')
-                ->with('error', 'Silakan login terlebih dahulu.');
-        }
 
         $pemesanan = Pemesanan::where('user_id', Auth::id())
             ->findOrFail($id);

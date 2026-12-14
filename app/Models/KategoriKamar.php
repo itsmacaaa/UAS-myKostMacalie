@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class KategoriKamar extends Model
 {
+    
     use HasFactory;
 
     // Nama tabel ditulis manual karena Laravel akan menebak "kategori_kamars"

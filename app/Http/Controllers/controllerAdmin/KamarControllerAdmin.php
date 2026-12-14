@@ -23,7 +23,7 @@ class KamarControllerAdmin extends Controller
                         });
                 });
             })
-            ->orderBy('id', 'asc')
+            ->latest()
             ->get();
 
         return view('admin.kamar.index', compact('kamar', 'search'));
@@ -31,7 +31,7 @@ class KamarControllerAdmin extends Controller
 
     public function create()
     {
-        $kategori = KategoriKamar::orderBy('nama_kategori')->get();
+        $kategori = KategoriKamar::latest('nama_kategori')->get();
         $kamar = new Kamar();
 
         return view('admin.kamar.create', compact('kategori', 'kamar'));
@@ -42,9 +42,8 @@ class KamarControllerAdmin extends Controller
         $data = $this->validasi($request);
 
         if ($request->hasFile('foto')) {
-            $file = $request->file('foto');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assetsAdmin/img'), $namaFile);
+            $namaFile = time() . '_' . $request->file('foto')->getClientOriginalName();
+            $request->file('foto')->move(public_path('assetsAdmin/images'), $namaFile);
             $data['foto'] = $namaFile;
         }
 
@@ -61,7 +60,7 @@ class KamarControllerAdmin extends Controller
             'nama_kamar'        => 'required|string|max:150',
             'harga_bulanan'     => 'required|integer|min:0',
             'stok'              => 'required|integer|min:0',
-            'foto'              => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
+            'foto'              => 'required|image|mimes:jpg,jpeg,png|max:2048',
         ], [
             'required' => ':attribute wajib diisi.',
             'string'   => ':attribute harus berupa teks.',
@@ -89,7 +88,7 @@ class KamarControllerAdmin extends Controller
 
     public function edit(Kamar $kamar)
     {
-        $kategori = KategoriKamar::orderBy('nama_kategori')->get();
+        $kategori = KategoriKamar::latest('nama_kategori')->get();
 
         return view('admin.kamar.edit', compact('kamar', 'kategori'));
     }
@@ -99,14 +98,14 @@ class KamarControllerAdmin extends Controller
         $data = $this->validasi($request);
 
         if ($request->hasFile('foto')) {
-            $pathLama = public_path('assetsAdmin/img/' . $kamar->foto);
+            $pathLama = public_path('assetsAdmin/images/' . $kamar->foto);
             if ($kamar->foto && file_exists($pathLama)) {
                 @unlink($pathLama);
             }
 
             $file = $request->file('foto');
-            $namaFile = time() . '_' . $file->getClientOriginalName();
-            $file->move(public_path('assetsAdmin/img'), $namaFile);
+            $namaFile = time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $file->move(public_path('assetsAdmin/images'), $namaFile);
             $data['foto'] = $namaFile;
         } else {
             unset($data['foto']);

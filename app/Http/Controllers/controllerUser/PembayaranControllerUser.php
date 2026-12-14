@@ -11,7 +11,7 @@ class PembayaranControllerUser extends Controller
 {
     public function index()
     {
-        $pembayaran = Pembayaran::orderBy('id', 'desc')->get();
+        $pembayaran = Pembayaran::latest()->get();
 
         return view('user.pembayaran.index', compact('pembayaran'));
     }
@@ -29,7 +29,7 @@ class PembayaranControllerUser extends Controller
             'pemesanan_id'      => 'required',
             'metode_pembayaran' => 'required',
             'jumlah_bayar'      => 'required',
-            'bukti_pembayaran'  => 'required|file|mimes:jpg,jpeg,png,webp,pdf,doc,docx|max:5120',
+            'bukti_pembayaran'  => 'required|file|mimes:jpg,jpeg,png,pdf,doc,docx|max:5120',
         ]);
 
         $buktiPath = null;
@@ -60,7 +60,7 @@ class PembayaranControllerUser extends Controller
     
     public function riwayat()
     {
-        $pembayaran = Pembayaran::orderBy('id', 'desc')->get();
+        $pembayaran = Pembayaran::latest()->get();
 
         return view('user.pembayaran.riwayat', compact('pembayaran'));
     }
